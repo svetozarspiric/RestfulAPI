@@ -1,0 +1,411 @@
+{
+	"info": {
+		"_postman_id": "1d4e342d-16a0-474c-be13-a19ecfe91f2a",
+		"name": "Rest API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50665309",
+		"_collection_link": "https://svetozar-spiric4-1478398.postman.co/workspace/Svetozar-Spiric's-Workspace~8893c26d-909e-4f2b-8fe0-9ff574feff5a/collection/50665309-1d4e342d-16a0-474c-be13-a19ecfe91f2a?action=share&source=collection_link&creator=50665309"
+	},
+	"item": [
+		{
+			"name": "List of all objects",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.environment.set(\"ID1\", pm.response.json()[0].id);\r",
+							"\r",
+							"pm.environment.set(\"ID2\", pm.response.json()[2].id);\r",
+							"\r",
+							"pm.environment.set(\"ID3\", pm.response.json()[9].id);\r",
+							"\r",
+							"pm.test(\"ID exists\", function () {\r",
+							"    pm.expect(pm.response.json()[0].id).to.not.be.undefined;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List of objects by ids",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}?{{idParametar}}={{ID1}}&{{idParametar}}={{ID3}}&{{idParametar}}={{ID10}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}"
+					],
+					"query": [
+						{
+							"key": "{{idParametar}}",
+							"value": "{{ID1}}"
+						},
+						{
+							"key": "{{idParametar}}",
+							"value": "{{ID3}}"
+						},
+						{
+							"key": "{{idParametar}}",
+							"value": "{{ID10}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"objectsID\", pm.response.json().id)\r",
+							"\r",
+							"\r",
+							"pm.test(\"Request generate object ID\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(pm.response.json().id).to.not.be.null;\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Apple MacBook Pro 16\",\r\n   \"data\": {\r\n      \"year\": 2019,\r\n      \"price\": 1849.99,\r\n      \"CPU model\": \"Intel Core i9\",\r\n      \"Hard disk size\": \"1 TB\"\r\n   }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get single object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Year\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.data.year).to.eql(2019);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Apple MacBook Pro 16\",\r\n   \"data\": {\r\n      \"year\": 2019,\r\n      \"price\": 1049.99,\r\n      \"CPU model\": \"Intel Core i9\",\r\n      \"Hard disk size\": \"1 TB\",\r\n      \"color\": \"silver\"\r\n   }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get single object after update",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Partly update object Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Apple MacBook Pro 16 (Updated Name)\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get single object after partly update",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Apple MacBook Pro 16\",\r\n   \"data\": {\r\n      \"year\": 2019,\r\n      \"price\": 1049.99,\r\n      \"CPU model\": \"Intel Core i9\",\r\n      \"Hard disk size\": \"1 TB\",\r\n      \"color\": \"silver\"\r\n   }\r\n}"
+				},
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get single object after delete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"    pm.response.to.have.status(404);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base URI}}/{{objectsParametar}}/{{objectsID}}",
+					"host": [
+						"{{base URI}}"
+					],
+					"path": [
+						"{{objectsParametar}}",
+						"{{objectsID}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
